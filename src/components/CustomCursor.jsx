@@ -1,22 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 function CustomCursor() {
   const cursorRef = useRef(null)
   const dotRef = useRef(null)
   const ringRef = useRef(null)
-  const { reduceMotion } = useMotionPreference()
 
   useEffect(() => {
     const cursor = cursorRef.current
     const dot = dotRef.current
     const ring = ringRef.current
-    const hasTouchInput = navigator.maxTouchPoints > 0
-      || window.matchMedia('(any-pointer: coarse)').matches
-    const enabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      && !hasTouchInput
-      && !reduceMotion
+    const enabled = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
 
     if (!cursor || !dot || !ring || !enabled) return undefined
 
@@ -29,6 +23,7 @@ function CustomCursor() {
     let hasPointerMoved = false
 
     const handlePointerMove = (event) => {
+      if (event.pointerType !== 'mouse') return
       if (!hasPointerMoved) {
         gsap.set([dot, ring], { x: event.clientX, y: event.clientY })
         document.body.classList.add('has-custom-cursor')
@@ -40,6 +35,7 @@ function CustomCursor() {
       moveRingY(event.clientY)
     }
     const handlePointerOver = (event) => {
+      if (event.pointerType !== 'mouse') return
       if (!(event.target instanceof Element)) return
       const interactive = event.target.closest('a, button, [data-cursor], .project-card')
       cursor.classList.toggle('is-hovering', Boolean(interactive))
@@ -60,7 +56,7 @@ function CustomCursor() {
       document.body.classList.remove('has-custom-cursor')
       gsap.killTweensOf([dot, ring])
     }
-  }, [reduceMotion])
+  }, [])
 
   return (
     <div className="custom-cursor" ref={cursorRef} aria-hidden="true">

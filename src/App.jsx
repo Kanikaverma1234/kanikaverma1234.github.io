@@ -10,8 +10,6 @@ import Experience from './components/Experience.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
-import { MotionPreferenceProvider } from './hooks/MotionPreferenceContext.jsx'
-import { useMotionPreference } from './hooks/useMotionPreference.js'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -38,10 +36,8 @@ function IntroOverlay() {
 function Portfolio() {
   const [introComplete, setIntroComplete] = useState(false)
   const introFinishedRef = useRef(false)
-  const { reduceMotion } = useMotionPreference()
 
   useLayoutEffect(() => {
-    const prefersReducedMotion = reduceMotion
     const shouldRunIntro = (
       !introFinishedRef.current && Boolean(document.querySelector('.site-intro'))
     )
@@ -63,88 +59,6 @@ function Portfolio() {
     }
 
     const context = gsap.context(() => {
-      if (prefersReducedMotion) {
-        const revealByOpacity = (targets, trigger, start, duration = 0.35, stagger = 0) => {
-          gsap.fromTo(
-            targets,
-            { autoAlpha: 0 },
-            {
-              autoAlpha: 1,
-              duration,
-              stagger,
-              ease: 'power1.out',
-              immediateRender: false,
-              scrollTrigger: { trigger, start, once: true },
-            },
-          )
-        }
-
-        heroTimeline = gsap.timeline({ paused: true })
-        heroTimeline
-          .fromTo('.site-header .nav-shell', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 })
-          .fromTo('.hero-copy .eyebrow', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, '-=0.08')
-          .fromTo(
-            '.hero-char',
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.26, stagger: 0.008, ease: 'none' },
-            '-=0.08',
-          )
-          .fromTo(
-            '.hero-subtitle, .hero-role, .hero-description, .hero-actions, .hero-socials',
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.18, stagger: 0.025 },
-            '-=0.1',
-          )
-          .fromTo('.hero-artboard', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24 }, '-=0.08')
-          .fromTo(
-            '.hero-orbit, .hero-index, .scroll-cue',
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.16, stagger: 0.025 },
-            '-=0.06',
-          )
-
-        gsap.utils
-          .toArray('[data-reveal]:not([data-reveal="hero"]):not([data-reveal="heading"]):not([data-reveal="portrait"])')
-          .forEach((element) => revealByOpacity(element, element, 'top 92%'))
-
-        gsap.utils.toArray('.split-heading').forEach((heading) => {
-          const trigger = heading.closest('[data-reveal="heading"]') || heading
-          const sectionLabel = trigger.querySelector('.section-label')
-          if (sectionLabel) revealByOpacity(sectionLabel, trigger, 'top 92%', 0.25)
-          revealByOpacity(heading.querySelectorAll('.split-char'), trigger, 'top 92%', 0.24, 0.003)
-        })
-
-        revealByOpacity('.about-code-art', '.about-intro', 'top 90%', 0.32)
-        revealByOpacity('.focus-item', '.focus-list', 'top 90%', 0.28, 0.035)
-        revealByOpacity('.skill-card', '.skills-grid', 'top 92%', 0.32, 0.05)
-        revealByOpacity('.skill-icon', '.skills-grid', 'top 92%', 0.25, 0.04)
-        revealByOpacity('.project-card', '.project-grid', 'top 92%', 0.3, 0.045)
-        revealByOpacity('.project-title-line h3, .project-tags span', '.project-grid', 'top 92%', 0.25, 0.015)
-        revealByOpacity('.timeline-item', '.timeline', 'top 92%', 0.28, 0.07)
-        revealByOpacity('.timeline-marker', '.timeline', 'top 92%', 0.22, 0.06)
-        revealByOpacity('.timeline-details li, .timeline-techs span', '.timeline', 'top 92%', 0.24, 0.01)
-        revealByOpacity('.contact-link-card', '.contact-links', 'top 92%', 0.28, 0.04)
-        revealByOpacity(
-          '.contact-form label, .contact-form .button, .contact-form .form-feedback, .contact-form .form-back-top',
-          '.contact-form',
-          'top 92%',
-          0.25,
-          0.025,
-        )
-
-        if (shouldRunIntro) {
-          fallbackTimer = window.setTimeout(finishIntro, 1100)
-          gsap.timeline({ onComplete: finishIntro })
-            .fromTo('.intro-content', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 })
-            .to('.intro-content', { autoAlpha: 0, duration: 0.12 }, '+=0.08')
-            .to('.site-intro', { autoAlpha: 0, duration: 0.18 })
-        } else {
-          introFinishedRef.current = true
-          heroTimeline.play()
-        }
-        return
-      }
-
       heroTimeline = gsap.timeline({ paused: true })
       heroTimeline
         .fromTo(
@@ -483,7 +397,7 @@ function Portfolio() {
       })
 
       if (shouldRunIntro) {
-        fallbackTimer = window.setTimeout(finishIntro, prefersReducedMotion ? 1100 : 2600)
+        fallbackTimer = window.setTimeout(finishIntro, 2600)
         const introTimeline = gsap.timeline({ onComplete: finishIntro })
         introTimeline
           .fromTo(
@@ -518,10 +432,10 @@ function Portfolio() {
       if (responsiveAnimations) responsiveAnimations.revert()
       context.revert()
     }
-  }, [reduceMotion])
+  }, [])
 
   return (
-    <div className="app-root" data-motion={reduceMotion ? 'reduced' : 'full'}>
+    <div className="app-root">
       <div
         className="site-content"
         aria-hidden={!introComplete}
@@ -545,11 +459,7 @@ function Portfolio() {
 }
 
 function App() {
-  return (
-    <MotionPreferenceProvider>
-      <Portfolio />
-    </MotionPreferenceProvider>
-  )
+  return <Portfolio />
 }
 
 export default App

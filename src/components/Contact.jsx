@@ -4,7 +4,6 @@ import { motion } from 'motion/react'
 import { profile } from '../data/portfolioData.js'
 import BrandIcon from './BrandIcon.jsx'
 import SplitHeading from './SplitHeading.jsx'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 const socialCards = [
   { label: 'Email', value: profile.email, href: profile.email ? `mailto:${profile.email}` : '', icon: <Mail size={18} /> },
@@ -15,7 +14,6 @@ const socialCards = [
 
 function Contact() {
   const [formMessage, setFormMessage] = useState('')
-  const { reduceMotion } = useMotionPreference()
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -96,8 +94,8 @@ function Contact() {
             <motion.button
               className="button button-light"
               type="submit"
-              whileHover={reduceMotion ? undefined : { y: -2 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
               Send your message <Send size={15} />
             </motion.button>

@@ -2,7 +2,6 @@ import { Code2, Database, FlaskConical, Layers3, Server, Wrench } from 'lucide-r
 import { motion } from 'motion/react'
 import { skillGroups } from '../data/portfolioData.js'
 import SplitHeading from './SplitHeading.jsx'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 const icons = {
   code: Code2,
@@ -14,8 +13,6 @@ const icons = {
 }
 
 function Skills() {
-  const { reduceMotion } = useMotionPreference()
-
   return (
     <section className="section skills-section" id="skills">
       <div className="container">
@@ -36,8 +33,8 @@ function Skills() {
               <motion.article
                 className="skill-card"
                 key={group.title}
-                whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.5, rotateY: -1.5, scale: 1.01 }}
-                transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                whileHover={{ y: -5, rotateX: 1.5, rotateY: -1.5, scale: 1.01 }}
+                transition={{ duration: 0.2 }}
               >
                 <div className="skill-card-top">
                   <span className="skill-icon"><Icon size={19} strokeWidth={1.7} /></span>

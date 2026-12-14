@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Menu, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigation, profile } from '../data/portfolioData.js'
 import MagneticButton from './MagneticButton.jsx'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const { reduceMotion, toggleMotion } = useMotionPreference()
 
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 24)
@@ -62,15 +60,6 @@ function Navbar() {
         </MagneticButton>
 
         <button
-          className="motion-toggle desktop-motion-toggle"
-          type="button"
-          onClick={toggleMotion}
-        >
-          <Sparkles size={14} aria-hidden="true" />
-          <span>{reduceMotion ? 'Enable full motion' : 'Reduce motion'}</span>
-        </button>
-
-        <button
           className="menu-toggle"
           type="button"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -87,10 +76,10 @@ function Navbar() {
           <motion.div
             id="mobile-navigation"
             className="mobile-nav"
-            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
           >
             {navigation.map((item, index) => (
               <motion.a
@@ -99,10 +88,10 @@ function Navbar() {
                 href={item.href}
                 aria-current={activeSection === item.href.slice(1) ? 'location' : undefined}
                 onClick={closeMenu}
-                initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: -8 }}
-                transition={{ duration: reduceMotion ? 0 : 0.24, delay: reduceMotion ? 0 : index * 0.045 }}
+                exit={{ opacity: 0, x: -8 }}
+                transition={{ duration: 0.24, delay: index * 0.045 }}
               >
                 {item.label}
               </motion.a>
@@ -111,24 +100,16 @@ function Navbar() {
               className="mobile-contact"
               href={contactHref}
               onClick={closeMenu}
-              initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+              initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: -8 }}
+              exit={{ opacity: 0, x: -8 }}
               transition={{
-                duration: reduceMotion ? 0 : 0.24,
-                delay: reduceMotion ? 0 : navigation.length * 0.045,
+                duration: 0.24,
+                delay: navigation.length * 0.045,
               }}
             >
               Let&apos;s Talk <ArrowUpRight size={16} />
             </motion.a>
-            <button
-              className="motion-toggle mobile-motion-toggle"
-              type="button"
-              onClick={toggleMotion}
-            >
-              <Sparkles size={15} aria-hidden="true" />
-              <span>{reduceMotion ? 'Enable full motion' : 'Reduce motion'}</span>
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

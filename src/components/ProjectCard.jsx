@@ -2,17 +2,14 @@ import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import BrandIcon from './BrandIcon.jsx'
 import ProjectVisual from './ProjectVisual.jsx'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 function ProjectCard({ project, index }) {
-  const { reduceMotion } = useMotionPreference()
-
   return (
     <motion.article
       id={project.anchorId}
       className={`project-card project-${project.tone}`}
-      whileHover={reduceMotion ? undefined : { y: -6 }}
-      transition={{ duration: reduceMotion ? 0 : 0.24, ease: 'easeOut' }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.24, ease: 'easeOut' }}
     >
       <div className="project-image-wrap">
         {project.image ? (

@@ -1,26 +1,21 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { motion } from 'motion/react'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 function MagneticButton({ href, className, children, ...linkProps }) {
   const wrapperRef = useRef(null)
-  const { reduceMotion } = useMotionPreference()
 
   useEffect(() => {
     const wrapper = wrapperRef.current
-    const hasTouchInput = navigator.maxTouchPoints > 0
-      || window.matchMedia('(any-pointer: coarse)').matches
     if (
       !wrapper
-      || reduceMotion
-      || hasTouchInput
-      || !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
     ) {
       return undefined
     }
 
     const handlePointerMove = (event) => {
+      if (event.pointerType !== 'mouse') return
       const bounds = wrapper.getBoundingClientRect()
       const offsetX = (event.clientX - bounds.left - bounds.width / 2) * 0.12
       const offsetY = (event.clientY - bounds.top - bounds.height / 2) * 0.12
@@ -39,15 +34,15 @@ function MagneticButton({ href, className, children, ...linkProps }) {
       gsap.killTweensOf(wrapper)
       gsap.set(wrapper, { clearProps: 'transform' })
     }
-  }, [reduceMotion])
+  }, [])
 
   return (
     <span className="magnetic-wrap" ref={wrapperRef}>
       <motion.a
         className={className}
         href={href}
-        whileHover={reduceMotion ? undefined : { y: -3 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+        whileHover={{ y: -3 }}
+        whileTap={{ scale: 0.97 }}
         {...linkProps}
       >
         {children}

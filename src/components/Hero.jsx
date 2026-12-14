@@ -4,36 +4,31 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, Braces, Code2, Database } from
 import { profile } from '../data/portfolioData.js'
 import BrandIcon from './BrandIcon.jsx'
 import MagneticButton from './MagneticButton.jsx'
-import { useMotionPreference } from '../hooks/useMotionPreference.js'
 
 const roles = ['Java Developer', 'Backend Developer', 'Full-Stack Developer', 'Problem Solver']
 
 function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
-  const { reduceMotion } = useMotionPreference()
   const heroRef = useRef(null)
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       setRoleIndex((current) => (current + 1) % roles.length)
-    }, reduceMotion ? 5000 : 2800)
+    }, 2800)
     return () => window.clearInterval(intervalId)
-  }, [reduceMotion])
+  }, [])
 
   useEffect(() => {
     const section = heroRef.current
-    const hasTouchInput = navigator.maxTouchPoints > 0
-      || window.matchMedia('(any-pointer: coarse)').matches
     if (
       !section
-      || reduceMotion
-      || hasTouchInput
-      || !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
     ) {
       return undefined
     }
 
     const handlePointerMove = (event) => {
+      if (event.pointerType !== 'mouse') return
       const bounds = section.getBoundingClientRect()
       section.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
       section.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
@@ -41,7 +36,7 @@ function Hero() {
 
     section.addEventListener('pointermove', handlePointerMove, { passive: true })
     return () => section.removeEventListener('pointermove', handlePointerMove)
-  }, [reduceMotion])
+  }, [])
 
   return (
     <section className="hero-section" id="home" ref={heroRef}>
@@ -67,10 +62,10 @@ function Hero() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={roleIndex}
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, clipPath: 'inset(0 0 100% 0)' }}
+                initial={{ opacity: 0, y: 12, clipPath: 'inset(0 0 100% 0)' }}
                 animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
-                exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
-                transition={{ duration: reduceMotion ? 0.22 : 0.45, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
               >
                 {roles[roleIndex]}
               </motion.span>

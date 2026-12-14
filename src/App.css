@@ -123,35 +123,6 @@
   color: var(--teal);
 }
 
-.motion-toggle {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 11px;
-  border: 1px solid #dce5df;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 65%);
-  color: #60716b;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-}
-
-.motion-toggle:hover {
-  transform: translateY(-1px);
-  border-color: #9dcbb9;
-  background: white;
-  color: var(--teal);
-}
-
-.mobile-motion-toggle {
-  display: none;
-}
-
 .menu-toggle,
 .mobile-nav {
   display: none;
@@ -2401,12 +2372,6 @@ body.has-custom-cursor textarea {
     font-size: 12px;
   }
 
-  .motion-toggle {
-    gap: 5px;
-    padding-inline: 8px;
-    font-size: 10px;
-  }
-
   .hero-grid {
     gap: 44px;
   }
@@ -2445,8 +2410,7 @@ body.has-custom-cursor textarea {
   }
 
   .desktop-nav,
-  .nav-cta,
-  .desktop-motion-toggle {
+  .nav-cta {
     display: none;
   }
 
@@ -2495,20 +2459,6 @@ body.has-custom-cursor textarea {
     border-bottom: 0;
     color: var(--emerald);
     font-weight: 600;
-  }
-
-  .mobile-nav .mobile-motion-toggle {
-    display: flex;
-    width: 100%;
-    justify-content: flex-start;
-    margin-top: 6px;
-    padding: 14px 0 5px;
-    border: 0;
-    border-top: 1px solid #e8eeea;
-    border-radius: 0;
-    background: transparent;
-    color: #60716b;
-    font-size: 13px;
   }
 
   .hero-section {
@@ -2861,32 +2811,12 @@ body.has-custom-cursor textarea {
   }
 }
 
-.app-root[data-motion='reduced'] .timeline::before {
-    transform: scaleY(1);
-}
-
-.app-root[data-motion='reduced'] .art-core,
-.app-root[data-motion='reduced'] .art-chip,
-.app-root[data-motion='reduced'] .scroll-cue svg,
-.app-root[data-motion='reduced'] .hero-section::before,
-.app-root[data-motion='reduced'] .hero-section::after {
-  animation: none;
-}
-
-.app-root[data-motion='reduced'] .custom-cursor {
-  display: none;
-}
-
-.app-root[data-motion='reduced'] .project-card:hover .project-image,
-.app-root[data-motion='reduced'] .skill-card:hover .skill-icon,
-.app-root[data-motion='reduced'] .footer-socials a:hover,
-.app-root[data-motion='reduced'] a.contact-link-card:hover .contact-link-icon,
-.app-root[data-motion='reduced'] .timeline-item:hover {
-  transform: none;
-}
-
 @media (hover: none), (pointer: coarse) {
   .custom-cursor {
     display: none;
+  }
+
+  body.has-custom-cursor .custom-cursor {
+    display: block;
   }
 }
