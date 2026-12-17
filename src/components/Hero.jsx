@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Braces, Code2, Database } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Code2 } from 'lucide-react'
 import { profile } from '../data/portfolioData.js'
 import BrandIcon from './BrandIcon.jsx'
 import MagneticButton from './MagneticButton.jsx'
@@ -9,6 +9,7 @@ const roles = ['Java Developer', 'Backend Developer', 'Full-Stack Developer', 'P
 
 function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
+  const [photoUnavailable, setPhotoUnavailable] = useState(false)
   const heroRef = useRef(null)
 
   useEffect(() => {
@@ -22,7 +23,7 @@ function Hero() {
     const section = heroRef.current
     if (
       !section
-      || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
+      || !window.matchMedia('(hover: hover) and (pointer: fine)').matches
     ) {
       return undefined
     }
@@ -137,30 +138,26 @@ function Hero() {
             <span className="orbit-dot orbit-dot-one" />
             <span className="orbit-dot orbit-dot-two" />
           </div>
-          <div className="hero-artboard" role="img" aria-label="Abstract illustration of Java and full-stack development">
-            <div className="art-glow" />
-            <div className="art-grid" />
-            <div className="art-window">
-              <div className="window-bar">
-                <span /><span /><span />
-                <small>kanika.java</small>
+          <div className="hero-artboard">
+            {profile.photo && !photoUnavailable ? (
+              <img
+                className="hero-portrait-image"
+                src={profile.photo}
+                alt="Portrait of Kanika"
+                onError={() => setPhotoUnavailable(true)}
+              />
+            ) : (
+              <div className="hero-photo-placeholder" role="img" aria-label="Portrait placeholder for Kanika">
+                <span className="portrait-initial">K</span>
+                <span className="portrait-placeholder-label">Your portrait goes here</span>
+                <span className="portrait-placeholder-path">public/profile-photo.jpg</span>
               </div>
-              <div className="code-lines" aria-hidden="true">
-                <p><i>01</i><span className="code-purple">class</span> Developer {'{'}</p>
-                <p><i>02</i>&nbsp;&nbsp;<span className="code-blue">String</span> focus =</p>
-                <p><i>03</i>&nbsp;&nbsp;&nbsp;&nbsp;<span className="code-green">&quot;Java + React&quot;</span>;</p>
-                <p><i>04</i>&nbsp;&nbsp;<span className="code-purple">void</span> build() {'{'}</p>
-                <p><i>05</i>&nbsp;&nbsp;&nbsp;&nbsp;<span className="code-muted">// make it useful</span></p>
-                <p><i>06</i>&nbsp;&nbsp;{'}'} </p>
-                <p><i>07</i>{'}'}</p>
-              </div>
+            )}
+            <div className="portrait-shade" />
+            <div className="portrait-badge">
+              <Code2 size={18} strokeWidth={1.7} />
+              <span>Java <i /> Full-stack</span>
             </div>
-            <div className="art-core"><Code2 size={29} strokeWidth={1.5} /></div>
-            <div className="art-chip art-chip-java"><span className="chip-dot" /> JAVA <small>01</small></div>
-            <div className="art-chip art-chip-react"><span className="chip-atom">R</span> REACT</div>
-            <div className="art-chip art-chip-api"><Braces size={16} /> REST APIs</div>
-            <div className="art-chip art-chip-db"><Database size={15} /> DATA</div>
-            <div className="art-caption"><span className="caption-dot" /> Learning. Building. Improving.</div>
           </div>
           <div className="hero-index">01 <span>/ 06</span></div>
         </div>

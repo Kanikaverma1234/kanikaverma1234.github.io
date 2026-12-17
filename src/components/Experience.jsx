@@ -41,7 +41,11 @@ function Experience() {
             <span className="timeline-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
           </article>
           {education.map((entry) => (
-            <article className="timeline-item timeline-item-education" key={entry.id}>
+            <article
+              className="timeline-item timeline-item-education"
+              id={entry.id === 'bca' ? 'education' : undefined}
+              key={entry.id}
+            >
               <span className="timeline-marker" aria-hidden="true"><GraduationCap size={19} /></span>
               <div className="timeline-content">
                 <p className="timeline-type">Education</p>

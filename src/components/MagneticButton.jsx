@@ -9,7 +9,7 @@ function MagneticButton({ href, className, children, ...linkProps }) {
     const wrapper = wrapperRef.current
     if (
       !wrapper
-      || !window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
+      || !window.matchMedia('(hover: hover) and (pointer: fine)').matches
     ) {
       return undefined
     }

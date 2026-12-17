@@ -10,7 +10,7 @@ function CustomCursor() {
     const cursor = cursorRef.current
     const dot = dotRef.current
     const ring = ringRef.current
-    const enabled = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches
+    const enabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
     if (!cursor || !dot || !ring || !enabled) return undefined
 

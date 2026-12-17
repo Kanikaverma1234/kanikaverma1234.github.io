@@ -11,6 +11,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/kanika-verma-69486a290/',
   instagram: 'https://www.instagram.com/kanikaverma_09_/',
   resumeUrl: '/Kanika-Resume.pdf',
+  photo: '/profile-photo.jpg',
 }
 
 export const navigation = [
@@ -19,6 +20,7 @@ export const navigation = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
 

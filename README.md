@@ -1,5 +1,11 @@
 # React + Vite
 
+## Portfolio photo
+
+Set `profile.photo` in `src/data/portfolioData.js` to a path under `public/` (for example,
+`/profile-photo.jpg`) and add your own portrait at that location. Until the image is present,
+the hero displays a styled placeholder instead.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
