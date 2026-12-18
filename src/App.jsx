@@ -18,7 +18,7 @@ function IntroOverlay() {
   return (
     <div className="site-intro" role="status" aria-label="Introducing Kanika's portfolio">
       <div className="intro-content">
-        <p className="intro-overline">Java Developer <span /> Full-Stack Developer</p>
+        <p className="intro-overline">BCA Student <span /> Aspiring Web Developer</p>
         <h1 className="intro-wordmark" aria-label="Kanika">
           {Array.from('Kanika').map((character, index) => (
             <span className="intro-char" aria-hidden="true" key={`${character}-${index}`}>
@@ -27,7 +27,7 @@ function IntroOverlay() {
           ))}
         </h1>
         <span className="intro-rule" />
-        <p className="intro-caption">Thoughtful software, built with purpose</p>
+        <p className="intro-caption">Curious about building with purpose</p>
       </div>
     </div>
   )

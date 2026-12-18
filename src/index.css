@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #172322;
-  background: #f5f7f4;
+  color: #292329;
+  background: #faf6f3;
 
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,14 +11,17 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --teal: #073b3a;
-  --emerald: #0d9488;
-  --mint: #b9e4d8;
-  --paper: #f5f7f4;
-  --ink: #172322;
-  --muted: #6e7c78;
-  --line: #dce5df;
-  --heading-font: 'Manrope', sans-serif;
+  --plum: #321b2f;
+  --burgundy: #713b55;
+  --dusty-rose: #b97991;
+  --soft-pink: #e8c9d3;
+  --warm-ivory: #faf6f3;
+  --charcoal: #292329;
+  --paper: var(--warm-ivory);
+  --ink: var(--charcoal);
+  --muted: #756b72;
+  --line: #eadfe4;
+  --heading-font: 'Playfair Display', Georgia, serif;
 
   font-synthesis: none;
 }
@@ -57,11 +60,11 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--emerald);
+  outline: 2px solid var(--dusty-rose);
   outline-offset: 4px;
 }
 
 ::selection {
   color: white;
-  background: var(--emerald);
+  background: var(--burgundy);
 }

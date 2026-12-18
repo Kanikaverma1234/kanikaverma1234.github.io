@@ -28,7 +28,7 @@ function Contact() {
       `${formData.get('message')}\n\nFrom: ${formData.get('name')}\nReply to: ${formData.get('email')}`,
     )
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setFormMessage('Opening a draft in your email application. The message has not been sent.')
+    setFormMessage('Your email app should open a draft. Press Send there to deliver your message.')
   }
 
   return (
@@ -97,10 +97,12 @@ function Contact() {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
-              Send your message <Send size={15} />
+              Open email draft <Send size={15} />
             </motion.button>
             <p className="form-feedback" aria-live="polite">
-              {formMessage || (profile.email ? 'Submitting opens a draft in your email application.' : 'Configure your email address to enable the form.')}
+              {formMessage || (profile.email
+                ? 'Opens a draft addressed to Kanika. Press Send in your email app to deliver it.'
+                : 'Configure your email address to enable the form.')}
             </p>
             <a className="form-back-top" href="#home">Back to top <ArrowDownRight size={15} /></a>
           </form>

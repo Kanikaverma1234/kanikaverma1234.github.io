@@ -8,7 +8,7 @@ function Footer() {
       <div className="container footer-inner" data-reveal>
         <a className="brand footer-brand" href="#home" aria-label="Kanika — home">
           <span className="brand-name">Kanika</span>
-          <span className="footer-tagline">Java Developer<br />Full-Stack Developer</span>
+          <span className="footer-tagline">Aspiring Web Developer<br />BCA Student</span>
         </a>
         <div className="footer-nav" aria-label="Footer navigation">
           {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}

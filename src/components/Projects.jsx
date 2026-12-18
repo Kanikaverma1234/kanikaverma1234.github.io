@@ -13,7 +13,7 @@ function Projects() {
             <SplitHeading lines={['Selected', 'Projects']} emphasisLine={1} />
           </div>
           <div className="projects-intro">
-            <p>A collection of application ideas across commerce, education, finance and everyday workflows.</p>
+            <p>A mix of completed applications, live work and clearly labeled concepts across practical workflows.</p>
             <span className="project-count">08 <span>projects</span></span>
           </div>
         </div>

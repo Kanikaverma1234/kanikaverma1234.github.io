@@ -2,9 +2,9 @@ import { ArrowUpRight, Braces, Database, Lightbulb, Workflow } from 'lucide-reac
 import SplitHeading from './SplitHeading.jsx'
 
 const focusAreas = [
-  { icon: Braces, title: 'Backend thinking', text: 'Java, Spring Boot and APIs that keep applications dependable.' },
-  { icon: Workflow, title: 'Full-stack craft', text: 'Connecting thoughtful interfaces with practical application logic.' },
-  { icon: Database, title: 'Data with purpose', text: 'Working with databases to organize information clearly and reliably.' },
+  { icon: Braces, title: 'Frontend development', text: 'Building clear, responsive interfaces with the user in mind.' },
+  { icon: Workflow, title: 'Full-stack learning', text: 'Exploring Java and how frontend experiences connect to backend logic.' },
+  { icon: Database, title: 'Data & problem-solving', text: 'Interested in databases and thoughtful, data-driven solutions.' },
 ]
 
 function About() {
@@ -29,12 +29,12 @@ function About() {
 
           <div className="about-content" data-reveal>
             <p className="about-lead">
-              I&apos;m a <strong>BCA student</strong> developing my skills as an aspiring Java and full-stack developer.
+              I&apos;m a <strong>BCA student</strong> and aspiring Web Developer, interested in Java and full-stack development.
             </p>
             <p className="about-copy">
-              My interests include Java programming, Spring Boot backend development, REST APIs and
-              React frontend development. I&apos;m also exploring database management, software testing,
-              problem-solving and modern development technologies as I grow my skills.
+              I have experience with front-end development and digital marketing, and I enjoy building
+              user-focused, data-driven solutions. I&apos;m especially interested in backend development,
+              databases and problem-solving as I continue to grow my skills.
             </p>
             <a className="text-link" href="#skills">Explore my toolkit <ArrowUpRight size={16} /></a>
 

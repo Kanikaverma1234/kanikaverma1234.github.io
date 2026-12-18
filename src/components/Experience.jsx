@@ -10,7 +10,7 @@ function Experience() {
           <p className="section-label"><span>04</span> Education &amp; experience</p>
           <SplitHeading lines={['Learning', 'by design.']} emphasisLine={1} />
           <p className="experience-note">
-            A foundation in study, alongside hands-on internship work building an admission management system.
+            BCA studies alongside a focused internship developing a college admission management application.
           </p>
           <a className="text-link" href="#contact">Start a conversation <ArrowUpRight size={16} /></a>
         </div>

@@ -5,7 +5,7 @@ import { profile } from '../data/portfolioData.js'
 import BrandIcon from './BrandIcon.jsx'
 import MagneticButton from './MagneticButton.jsx'
 
-const roles = ['Java Developer', 'Backend Developer', 'Full-Stack Developer', 'Problem Solver']
+const roles = ['Java Enthusiast', 'Frontend Developer', 'Full-Stack Learner', 'Problem Solver']
 
 function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -57,7 +57,7 @@ function Hero() {
               <span className="hero-char hero-period">.</span>
             </span>
           </h1>
-          <p className="hero-subtitle">Java Developer <span>&amp;</span> Full-Stack Developer</p>
+          <p className="hero-subtitle">BCA Student <span>&amp;</span> Aspiring Web Developer</p>
           <div className="hero-role" aria-live="polite">
             <span className="role-line" />
             <AnimatePresence mode="wait" initial={false}>
@@ -73,9 +73,8 @@ function Hero() {
             </AnimatePresence>
           </div>
           <p className="hero-description">
-            I build scalable web applications and backend systems using Java, Spring Boot, React and
-            modern technologies. Passionate about clean code, problem-solving and creating meaningful
-            digital experiences.
+            I enjoy creating user-focused web experiences and exploring how Java, backend development
+            and databases can support practical, data-driven solutions.
           </p>
 
           <div className="hero-actions">
@@ -148,7 +147,7 @@ function Hero() {
               />
             ) : (
               <div className="hero-photo-placeholder" role="img" aria-label="Portrait placeholder for Kanika">
-                <span className="portrait-initial">K</span>
+                <span className="portrait-initial">Kanika</span>
                 <span className="portrait-placeholder-label">Your portrait goes here</span>
                 <span className="portrait-placeholder-path">public/profile-photo.jpg</span>
               </div>
@@ -156,7 +155,7 @@ function Hero() {
             <div className="portrait-shade" />
             <div className="portrait-badge">
               <Code2 size={18} strokeWidth={1.7} />
-              <span>Java <i /> Full-stack</span>
+              <span>Web <i /> Development</span>
             </div>
           </div>
           <div className="hero-index">01 <span>/ 06</span></div>

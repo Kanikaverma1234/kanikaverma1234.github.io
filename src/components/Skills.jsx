@@ -1,4 +1,4 @@
-import { Code2, Database, FlaskConical, Layers3, Server, Wrench } from 'lucide-react'
+import { Braces, Code2, Database, Layers3, Megaphone, Server, Wrench } from 'lucide-react'
 import { motion } from 'motion/react'
 import { skillGroups } from '../data/portfolioData.js'
 import SplitHeading from './SplitHeading.jsx'
@@ -8,8 +8,9 @@ const icons = {
   layers: Layers3,
   server: Server,
   database: Database,
-  flask: FlaskConical,
+  braces: Braces,
   tool: Wrench,
+  marketing: Megaphone,
 }
 
 function Skills() {
@@ -34,6 +35,7 @@ function Skills() {
                 className="skill-card"
                 key={group.title}
                 whileHover={{ y: -5, rotateX: 1.5, rotateY: -1.5, scale: 1.01 }}
+                whileTap={{ scale: 0.985 }}
                 transition={{ duration: 0.2 }}
               >
                 <div className="skill-card-top">
